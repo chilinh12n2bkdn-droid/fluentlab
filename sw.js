@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentlab-pwa-v5';
+const CACHE_NAME = 'fluentlab-pwa-v6';
 const CORE_ASSETS = [
   '/fluentlab/',
   '/fluentlab/index.html',
