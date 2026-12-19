@@ -6,39 +6,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>FluentLab — Tiếng Anh &amp; TOEIC 500+</title>
     <meta name="description" content="Hành trình học tiếng Anh &amp; luyện thi TOEIC 500+ theo phong cách Glassmorphism, 30 phút mỗi ngày, 100% offline." />
-    <meta name="theme-color" content="#061024" />
+    <meta name="theme-color" content="#E6F0FF" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FluentLab" />
-    <link rel="manifest" href="/fluentlab/manifest.json?v=8" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/fluentlab/apple-touch-icon.png?v=8" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/fluentlab/icon-192.png?v=8" />
-    <link rel="icon" href="/fluentlab/favicon.ico?v=8" />
+    <link rel="manifest" href="/fluentlab/manifest.json?v=9" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/fluentlab/apple-touch-icon.png?v=9" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/fluentlab/icon-192.png?v=9" />
+    <link rel="icon" href="/fluentlab/favicon.ico?v=9" />
     <style id="expo-reset">
       html,
       body {
+        width: 100%;
         height: 100%;
-        background-color: #061024;
+        height: 100dvh;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #E6F0FF;
         -webkit-tap-highlight-color: transparent;
       }
-      body {
-        overflow: hidden;
-        margin: 0;
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background-color: #061024;
+        }
       }
       #root {
         display: flex;
+        width: 100%;
         height: 100%;
+        height: 100dvh;
         flex: 1;
       }
+      @media all and (display-mode: standalone) {
+        html,
+        body {
+          height: 100vh !important;
+          height: 100lvh !important;
+        }
+        #root {
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          height: 100vh !important;
+          height: 100lvh !important;
+        }
+      }
+      [data-testid="fl-safe-top"] {
+        padding-top: constant(safe-area-inset-top) !important;
+        padding-top: env(safe-area-inset-top, 0px) !important;
+      }
+      [data-testid="fl-safe-bottom"] {
+        padding-bottom: max(12px, constant(safe-area-inset-bottom)) !important;
+        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+      }
     </style>
+    <script>
+      (function () {
+        if (!window.navigator.standalone) return;
+        function applyStandaloneHeight() {
+          var isPortrait = window.matchMedia
+            ? window.matchMedia('(orientation: portrait)').matches
+            : window.innerHeight >= window.innerWidth;
+          var fullH = isPortrait
+            ? Math.max(window.innerHeight, Math.max(window.screen.height, window.screen.width))
+            : Math.max(window.innerHeight, Math.min(window.screen.height, window.screen.width));
+          var px = fullH + 'px';
+          document.documentElement.style.height = px;
+          if (document.body) document.body.style.height = px;
+          var root = document.getElementById('root');
+          if (root) root.style.height = px;
+        }
+        applyStandaloneHeight();
+        window.addEventListener('DOMContentLoaded', applyStandaloneHeight);
+        window.addEventListener('resize', applyStandaloneHeight);
+        window.addEventListener('orientationchange', function () {
+          setTimeout(applyStandaloneHeight, 120);
+        });
+      })();
+    </script>
   </head>
   <body>
     <noscript>Bạn cần bật JavaScript để chạy FluentLab.</noscript>
     <div id="root"></div>
     <script src="/fluentlab/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script>
-    <script src="/fluentlab/_expo/static/js/web/__common-33a2882e0d46d1c78343b2e663cb1ebf.js" defer></script>
-    <script src="/fluentlab/_expo/static/js/web/entry-aad4dc579fdfa7f4c782ecd41d5d4de8.js" defer></script>
+    <script src="/fluentlab/_expo/static/js/web/__common-9daccbedda9ca0c19c2e818c14f6a63b.js" defer></script>
+    <script src="/fluentlab/_expo/static/js/web/entry-578162b85554695cbbb92a64ed39191c.js" defer></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {

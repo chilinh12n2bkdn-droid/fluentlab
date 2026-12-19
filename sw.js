@@ -1,12 +1,12 @@
-const CACHE_NAME = 'fluentlab-pwa-v8';
+const CACHE_NAME = 'fluentlab-pwa-v9';
 const CORE_ASSETS = [
   '/fluentlab/',
   '/fluentlab/index.html',
-  '/fluentlab/manifest.json?v=8',
-  '/fluentlab/apple-touch-icon.png?v=8',
-  '/fluentlab/icon-192.png?v=8',
-  '/fluentlab/icon-512.png?v=8',
-  '/fluentlab/favicon.ico?v=8'
+  '/fluentlab/manifest.json?v=9',
+  '/fluentlab/apple-touch-icon.png?v=9',
+  '/fluentlab/icon-192.png?v=9',
+  '/fluentlab/icon-512.png?v=9',
+  '/fluentlab/favicon.ico?v=9'
 ];
 
 self.addEventListener('install', (event) => {
