@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentlab-pwa-v2';
+const CACHE_NAME = 'fluentlab-pwa-v3';
 const BASE_PATH = '/fluentlab/';
 
 self.addEventListener('install', (event) => {
