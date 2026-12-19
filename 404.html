@@ -1,35 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>FluentLab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>FluentLab — Học Tiếng Anh &amp; Phát Âm IPA</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FluentLab" />
+    <meta name="theme-color" content="#4F46E5" />
+    <link rel="manifest" href="/fluentlab/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/fluentlab/apple-touch-icon.png" />
+    <link rel="icon" href="/fluentlab/favicon.ico" />
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
-      /* These styles make the body full-height */
       html,
       body {
         height: 100%;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
       }
-      /* These styles disable body scrolling if you are using <ScrollView> */
       body {
         overflow: hidden;
       }
-      /* These styles make the root element full-height */
       #root {
         display: flex;
         height: 100%;
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/fluentlab/favicon.ico"/></head>
+  </head>
 
   <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
+    <noscript>Bạn cần bật JavaScript để chạy FluentLab.</noscript>
     <div id="root"></div>
-  <script src="/fluentlab/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/fluentlab/_expo/static/js/web/__common-c2ecd4048864812e538f7bf5623b2134.js" defer></script><script src="/fluentlab/_expo/static/js/web/entry-cd98f7189987547b8630140ba46e3036.js" defer></script>
-</body>
+    <script src="/fluentlab/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script>
+    <script src="/fluentlab/_expo/static/js/web/__common-c2ecd4048864812e538f7bf5623b2134.js" defer></script>
+    <script src="/fluentlab/_expo/static/js/web/entry-cd98f7189987547b8630140ba46e3036.js" defer></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker
+            .register('/fluentlab/sw.js', { scope: '/fluentlab/' })
+            .catch(function () {});
+        });
+      }
+    </script>
+  </body>
 </html>
