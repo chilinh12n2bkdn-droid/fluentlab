@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fluentlab-pwa-v1';
+const CACHE_NAME = 'fluentlab-pwa-v2';
 const BASE_PATH = '/fluentlab/';
 
 self.addEventListener('install', (event) => {
@@ -39,7 +39,6 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE_PATH)) return;
 
-  // Network-first with cache fallback for reliable offline re-opening on iPhone
   event.respondWith(
     fetch(req)
       .then((res) => {

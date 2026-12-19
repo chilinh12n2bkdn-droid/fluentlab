@@ -1,13 +1,13 @@
 {
-  "name": "FluentLab — Học Tiếng Anh & Phát Âm IPA",
+  "name": "FluentLab Studio — Học Tiếng Anh & Phát Âm IPA",
   "short_name": "FluentLab",
-  "description": "Luyện phát âm tiếng Anh chuẩn IPA, sửa từng âm tiết, 15 bài học A1-C1 và 12 hội thoại thực tế.",
+  "description": "Phòng thu luyện phát âm tiếng Anh chuẩn IPA, sơ đồ khẩu hình trực quan, 15 bài học A1-C1 và 12 hội thoại thực tế.",
   "start_url": "/fluentlab/",
   "scope": "/fluentlab/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#4F46E5",
-  "theme_color": "#4F46E5",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
   "lang": "vi",
   "icons": [
     {
