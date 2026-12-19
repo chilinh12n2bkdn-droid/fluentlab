@@ -1,14 +1,13 @@
 {
-  "name": "FluentLab Studio — Học Tiếng Anh & Phát Âm IPA",
+  "name": "FluentLab — Tiếng Anh & TOEIC 500+",
   "short_name": "FluentLab",
-  "description": "Phòng thu luyện phát âm tiếng Anh chuẩn IPA, sơ đồ khẩu hình trực quan, 15 bài học A1-C1 và 12 hội thoại thực tế.",
+  "description": "Học tiếng Anh phát âm IPA & luyện thi TOEIC 4 kỹ năng theo hành trình trò chơi hóa, 30 phút mỗi ngày.",
   "start_url": "/fluentlab/",
   "scope": "/fluentlab/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B1220",
-  "theme_color": "#0B1220",
-  "lang": "vi",
+  "background_color": "#061024",
+  "theme_color": "#061024",
   "icons": [
     {
       "src": "/fluentlab/icon-192.png",
@@ -21,6 +20,11 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/fluentlab/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }

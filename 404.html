@@ -2,26 +2,29 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
-    <title>FluentLab Studio — Học Tiếng Anh &amp; Phát Âm IPA</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>FluentLab — Tiếng Anh &amp; TOEIC 500+</title>
+    <meta name="description" content="Hành trình học tiếng Anh &amp; luyện thi TOEIC 500+ theo phong cách Glassmorphism, 30 phút mỗi ngày, 100% offline." />
+    <meta name="theme-color" content="#061024" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FluentLab" />
-    <meta name="theme-color" content="#0B1220" />
     <link rel="manifest" href="/fluentlab/manifest.json" />
     <link rel="apple-touch-icon" sizes="180x180" href="/fluentlab/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/fluentlab/icon-192.png" />
     <link rel="icon" href="/fluentlab/favicon.ico" />
     <style id="expo-reset">
       html,
       body {
         height: 100%;
-        overscroll-behavior: none;
+        background-color: #061024;
         -webkit-tap-highlight-color: transparent;
       }
       body {
         overflow: hidden;
+        margin: 0;
       }
       #root {
         display: flex;
@@ -30,19 +33,16 @@
       }
     </style>
   </head>
-
   <body>
     <noscript>Bạn cần bật JavaScript để chạy FluentLab.</noscript>
     <div id="root"></div>
     <script src="/fluentlab/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script>
-    <script src="/fluentlab/_expo/static/js/web/__common-a862bb2aa8945979dee2ca718d7a0efa.js" defer></script>
-    <script src="/fluentlab/_expo/static/js/web/entry-3d68b31007523c1c89f2fea69ee01d06.js" defer></script>
+    <script src="/fluentlab/_expo/static/js/web/__common-e5de635ff183da08487fd075bcaa13f1.js" defer></script>
+    <script src="/fluentlab/_expo/static/js/web/entry-c8e1a54923854a12a9caf392bc0f469c.js" defer></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker
-            .register('/fluentlab/sw.js', { scope: '/fluentlab/' })
-            .catch(function () {});
+          navigator.serviceWorker.register('/fluentlab/sw.js', { scope: '/fluentlab/' }).catch(function () {});
         });
       }
     </script>

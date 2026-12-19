@@ -1,56 +1,55 @@
-const CACHE_NAME = 'fluentlab-pwa-v3';
-const BASE_PATH = '/fluentlab/';
+const CACHE_NAME = 'fluentlab-pwa-v4';
+const CORE_ASSETS = [
+  '/fluentlab/',
+  '/fluentlab/index.html',
+  '/fluentlab/manifest.json',
+  '/fluentlab/apple-touch-icon.png',
+  '/fluentlab/icon-192.png',
+  '/fluentlab/icon-512.png'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) =>
-        cache.addAll([
-          BASE_PATH,
-          `${BASE_PATH}index.html`,
-          `${BASE_PATH}manifest.json`,
-          `${BASE_PATH}apple-touch-icon.png`,
-          `${BASE_PATH}icon-192.png`,
-        ])
-      )
-      .catch(() => {})
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (!url.pathname.startsWith(BASE_PATH)) return;
+
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((resp) => {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put('/fluentlab/index.html', copy));
+          return resp;
+        })
+        .catch(() => caches.match('/fluentlab/index.html'))
+    );
+    return;
+  }
 
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches
-            .open(CACHE_NAME)
-            .then((cache) => cache.put(req, clone))
-            .catch(() => {});
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((resp) => {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
         }
-        return res;
-      })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match(`${BASE_PATH}index.html`)))
+        return resp;
+      });
+    })
   );
 });
